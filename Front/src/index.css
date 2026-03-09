@@ -1,0 +1,20 @@
+@import "tailwindcss";
+.hero-slide {
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 1s ease;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  animation: smoothZoom 6s ease forwards;
+}
+
+@keyframes smoothZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.15);
+  }
+}
