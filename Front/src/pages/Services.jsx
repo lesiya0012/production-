@@ -1,20 +1,28 @@
 import { useEffect, useState } from "react";
 import {
-  FaFilm, FaAd, FaCamera, FaMusic, FaCalendar, FaMicrophone,
-  FaPaintBrush, FaLightbulb, FaVideo
+  FaFilm,
+  FaAd,
+  FaCamera,
+  FaMusic,
+  FaCalendar,
+  FaMicrophone,
+  FaPaintBrush,
+  FaLightbulb,
+  FaVideo
 } from "react-icons/fa";
 
-// Map backend icon strings to actual React Icon components
+import { motion } from "framer-motion";
+
 const iconMap = {
-  FaFilm: FaFilm,
-  FaAd: FaAd,
-  FaCamera: FaCamera,
-  FaMusic: FaMusic,
-  FaCalendar: FaCalendar,
-  FaMicrophone: FaMicrophone,
-  FaPaintBrush: FaPaintBrush,
-  FaLightbulb: FaLightbulb,
-  FaVideo: FaVideo,
+  FaFilm,
+  FaAd,
+  FaCamera,
+  FaMusic,
+  FaCalendar,
+  FaMicrophone,
+  FaPaintBrush,
+  FaLightbulb,
+  FaVideo
 };
 
 export default function Services() {
@@ -28,24 +36,81 @@ export default function Services() {
   }, []);
 
   return (
-    <section className="bg-black text-white py-16">
-      <div className="text-center mb-12">
-        <h2 className="text-4xl font-bold text-yellow-400">WHAT WE DO</h2>
-        <p className="text-xl mt-2">Our Services</p>
+    <section className="bg-[#0c0c0c] text-white py-24">
+      
+      {/* Heading */}
+      <div className="text-center mb-16">
+        <p className="text-yellow-500 tracking-[4px] text-sm mb-4">
+          WHAT WE DO
+        </p>
+
+        <h2 className="text-5xl font-serif font-semibold">
+          <span className="text-white">Our </span>
+          <span className="text-yellow-500">Services</span>
+        </h2>
       </div>
 
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-        {services.map(service => {
+      {/* Cards */}
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 px-6">
+
+        {services.map((service, index) => {
           const Icon = iconMap[service.icon];
+
           return (
-            <div
-              key={service._id}
-              className="p-6 border border-gray-700 rounded-lg text-center hover:scale-105 transition-transform"
-            >
-              {Icon && <Icon className="mx-auto h-16 w-16 text-yellow-400 mb-4" />}
-              <h3 className="text-xl font-bold text-yellow-400">{service.title}</h3>
-              <p className="mt-2 text-gray-300">{service.description}</p>
-            </div>
+            <motion.div
+  key={service._id}
+  initial={{ opacity: 0, y: 80 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{
+    duration: 0.6,
+    delay: index * 0.2
+  }}
+  viewport={{ once: true }}
+  className="
+    relative
+    group
+    p-10
+    border border-[#2a2a2a] 
+    bg-black
+    overflow-hidden
+    transition-all duration-300
+  "
+>
+  {/* Icon */}
+  {Icon && (
+    <Icon className="text-yellow-500 text-3xl mb-6" />
+  )}
+
+  {/* Title */}
+  <h3 className="text-xl font-semibold mb-4">
+    {service.title}
+  </h3>
+
+  {/* Description */}
+  <p className="text-gray-400 leading-relaxed">
+    {service.description}
+  </p>
+
+  {/* Animated Bottom Border */}
+  <span
+    className="
+      absolute
+      bottom-0
+      left-0
+      h-[2px]
+      w-0
+      bg-gradient-to-r
+      from-yellow-500
+      via-yellow-600
+      to-yellow-800
+      transition-all
+      duration-500
+      group-hover:w-full
+      shadow-[0_0_15px_rgba(234,179,8,0.8)]
+    "
+  ></span>
+
+</motion.div>
           );
         })}
       </div>

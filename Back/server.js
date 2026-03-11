@@ -2,6 +2,8 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const serviceRoutes = require("./routes/services");
+const testimonialRoutes = require('./routes/testimonialRoute');
+const ContactRoute = require('./routes/ContactRoute');
 require("dotenv").config();
 
 const app = express();
@@ -19,6 +21,9 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/services", serviceRoutes);
+app.use('/api/testimonials', testimonialRoutes);
+app.use('/api/contact', ContactRoute);
+
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
